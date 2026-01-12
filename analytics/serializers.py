@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import DailyStat
+from .models import DailyStat, HourlyActivity
 
 
 class DailyStatSerializer(serializers.ModelSerializer):
@@ -16,4 +16,18 @@ class DailyStatSerializer(serializers.ModelSerializer):
             'personal',
             'promotions',
         ]
+        read_only_fields = ['id', 'owner']
+
+
+class HourlyActivitySerializer(serializers.ModelSerializer):
+    """Serializer for hourly email activity"""
+
+    class Meta:
+        model = HourlyActivity
+        fields = ["id",
+                  "owner",
+                  "date",
+                  "hour",
+                  "received",
+                  "sent"]
         read_only_fields = ['id', 'owner']
